@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weer app</title>
+</head>
+
+<body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgb(0, 126, 172);
+        }
+
+        #pageTitle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            margin: 1rem;
+        }
+
+
+        .card {
+            text-align: center;
+            margin-top: 10vh;
+            border-radius: 15px;
+            background-blend-mode: color;
+            min-height: 45vh;
+            min-width: 45vw;
+            flex-direction: column;
+            background-color: rgba(240, 255, 255, 0.687);
+        }
+
+        .cardTitle {
+            padding-left: 30px;
+            padding-right: 30px;
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .inline {
+            display: flex;
+            flex-direction: row;
+            font-size: 3rem;
+        }
+
+        #select {
+            text-align: center;
+            outline: 0;
+            position: absolute;
+            width: 15vw;
+            height: 6vh;
+            margin-top: 1rem;
+            background: rgba(240, 255, 255, 0.687);
+            border-style: none;
+            border-radius: 10px;
+        }
+
+        /****** Headers ******/
+        #header {
+            position: absolute;
+            top: 0;
+            height: 45vh;
+            width: 100%;
+           
+            background-size: cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: visible;
+        }
+        
+        .headerOnweer {
+            background: linear-gradient(to bottom, rgba(85, 191, 220, 0.3), rgb(0, 126, 172)), url(style/afb/onweer.jpg) no-repeat center center;
+        }
+
+        .headerRegen {
+            background: linear-gradient(to bottom, rgba(85, 191, 220, 0.3), rgb(0, 126, 172)), url(style/afb/regen.jpg) no-repeat center center;
+        }
+
+        .headerRegenZon {
+            background: linear-gradient(to bottom, rgba(85, 191, 220, 0.3), rgb(0, 126, 172)), url(style/afb/regenZon.jpg) no-repeat center center;
+        }
+
+        .headerSneeuw {
+            background: linear-gradient(to bottom, rgba(85, 191, 220, 0.3), rgb(0, 126, 172)), url(style/afb/sneeuw.jpg) no-repeat center center;
+        }
+
+        .headerWolk {
+            background: linear-gradient(to bottom, rgba(85, 191, 220, 0.3), rgb(0, 126, 172)), url(style/afb/wolk.jpg) no-repeat center center;
+        }
+
+        .headerZon {
+            background: linear-gradient(to bottom, rgba(85, 191, 220, 0.3), rgb(0, 126, 172)), url(style/afb/zon.jpg) no-repeat center center;
+        }
+
+        .headerZonWolk {
+            background: linear-gradient(to bottom, rgba(85, 191, 220, 0.3), rgb(0, 126, 172)), url(style/afb/zonWolk.jpg) no-repeat center center;
+        }
+    </style>
+
+    <div id="header" class="headerZon">
+        <div id="pageTitle">
+            <h2>Weer app</h2>
+            <h3>Pepijn</h3>
+        </div>
+        <select name="" id="select">
+            <option value="current" class="option">Huidige locatie</option>
+            <option value="vlissingen" class="option">Vlissingen</option>
+            <option value="terneuzen" class="option">Terneuzen</option>
+            <option value="hulst" class="option">Hulst</option>
+            <option value="middelburg" class="option">Middelburg</option>
+        </select>
+        <div class="card">
+            <h1  class="cardTitle">Current weather</h1>
+            <div class="inline center">
+                <div class="" id="weather-temp"></div>
+                <div class="" id="weather-icon"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const select = document.getElementById("select");
+
+        const cityCoords = {
+            vlissingen: { lat: 51.4428, lon: 3.5736 },
+            terneuzen: { lat: 51.3355, lon: 3.8273 },
+            hulst: { lat: 51.2833, lon: 4.0500 },
+            middelburg: { lat: 51.4988, lon: 3.6109 }
+        };
+
+        async function fetchWeather(lat, lon) {
+            try {
+                const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+                const data = await res.json();
+                const temp = data.current_weather?.temperature;
+                const code = data.current_weather?.weathercode;
+
+                let display;
+                if (temp === undefined) {
+                    display = "--°C";
+                } else {
+                    display = Math.round(temp) + "°C";
+                }
+
+                document.getElementById("weather-temp").textContent = display;
+                document.getElementById("weather-icon").innerHTML = getIcon(code);
+            } catch {
+                document.getElementById("weather-temp").textContent = "N/A";
+                document.getElementById("weather-icon").innerHTML = "";
+            }
+        }
+
+        function getIcon(code) {
+            let bg = document.getElementById('header');
+            if (code === 0) {
+                bg.className = "headerZon";
+                return "<h1>☀️</h1>";
+            }
+            if (code <= 3) {
+                bg.className = "headerZonWolk";
+                return "<h1>⛅</h1>";
+            }
+            if (code <= 48) {
+                bg.className = "headerWolk";
+                return "<h1>🌫️</h1>";
+            }
+            if (code <= 67) {
+                bg.className = "headerRegen";
+                return "<h1>🌧️</h1>";
+            }
+            if (code <= 82) {
+                bg.className = "headerRegenZon";
+                return "<h1>🌦️</h1>";
+            }
+            if (code <= 95) {
+                bg.className = "headerOnweer";
+                return "<h1>⛈️</h1>";
+            }
+            if (code <= 99) {
+                bg.className = "headerSneeuw";
+                return "<h1>❄️</h1>";
+            }
+            return "🌡️";
+        }
+
+        function startWeather(lat, lon) {
+            console.log("Fetching weather for:", lat, lon, select.value);
+            fetchWeather(lat, lon);
+            setInterval(() => fetchWeather(lat, lon), 600000);
+        }
+
+        function showWeather(pos) {
+            startWeather(pos.coords.latitude, pos.coords.longitude);
+        }
+        function useCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    showWeather,
+                    () => startWeather(51.4428, 3.5736)
+                );
+            } else {
+                startWeather(52.3702, 4.8952); // fallback if geolocation not supported
+            }
+        }
+
+        // --- On page load, check default selection ---
+
+        if (select.value === "current") {
+            useCurrentLocation();
+        } else {
+            const { lat, lon } = cityCoords[select.value];
+            startWeather(lat, lon);
+        }
+
+        // --- Update weather when dropdown changes ---
+        select.addEventListener("change", function () {
+            const choice = this.value;
+            if (choice === "current") {
+                useCurrentLocation();
+            } else {
+                const { lat, lon } = cityCoords[choice];
+                console.log(`Selected city: ${choice} (${lat}, ${lon})`);
+                startWeather(lat, lon);
+            }
+        });
+
+
+    </script>
+</body>
+
+</html>

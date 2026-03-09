@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="style/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weer app</title>
+    <link rel="icon" id="favicon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+</head>
+
+<body>
+    <div id="header" class="headerZon">
+        <div id="pageTitle">
+            <h2>Weer app</h2>
+            <h3>Pepijn</h3>
+        </div>
+
+        <select name="" id="select">
+            <option value="current" class="option">Huidige locatie</option>
+            <option value="vlissingen" class="option">Vlissingen</option>
+            <option value="terneuzen" class="option">Terneuzen</option>
+            <option value="hulst" class="option">Hulst</option>
+            <option value="middelburg" class="option">Middelburg</option>
+        </select>
+
+        <div class="card">
+            <h1>Current weather</h1>
+            <div class="inline center">
+                <div class="" id="weather-temp"></div>
+                <div class="" id="weather-icon"></div>
+            </div>
+            <div class="inline2">
+                <h3>Average temp</h3>
+                <div class="" id="weather-max-min"></div>
+            </div>
+        </div>
+
+        <div class="cardScroll">
+            <h1>Upcoming weather</h1>
+
+            <div class="scrollWrapper">
+                <button class="scrollBtn left" onclick="scrollForecast(-1)">❮</button>
+
+                <div class="forecastContainer">
+                    <div id="forecast"></div>
+                </div>
+                <button class="scrollBtn right" onclick="scrollForecast(1)">❯</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script/js/script.js"></script>
+</body>
+
+</html>
