@@ -37,7 +37,7 @@ body {
     padding-top: 1vh;
     border-radius: 15px;
     background-blend-mode: color;
-    height: 35vh;
+    height: 50vh;
     min-width: 60vw;
     justify-content: center;
     background-color: rgba(240, 255, 255, 0.687);
@@ -130,7 +130,7 @@ body {
     border-radius: 15px;
     background-blend-mode: color;
     width: 9rem;
-    height: 25rem;
+    height: 95%;
     flex-direction: column;
     background-blend-mode: color;
     overflow: hidden;
